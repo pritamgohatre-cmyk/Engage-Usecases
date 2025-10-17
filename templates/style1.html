@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Give this story a title</title>
+  <style>
+    /* Basic reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color:#333; background:#ffffff; }
+
+    /* Top navigation / header */
+    .topbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 18px 28px;
+      border-bottom: 1px solid #eee;
+      background:#fff;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand img { height:28px; width:auto; display:block; }
+    .nav {
+      display:flex;
+      gap:18px;
+      font-size:14px;
+      color:#f07b00; /* orange accent like screenshot */
+    }
+    .nav a { text-decoration:none; color:inherit; font-weight:600; }
+
+    /* Page content area */
+    .container {
+      max-width:1200px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap: 36px;
+      align-items:start;
+    }
+
+    h1.page-title {
+      grid-column: 1 / -1;
+      font-size:28px;
+      margin-bottom:18px;
+      color:#2f3a46;
+      font-weight:700;
+    }
+
+    .left-col {
+      background: #fff;
+      padding: 28px;
+      border-radius:6px;
+      border: 1px solid #f2f2f2;
+      min-height: 420px;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+    .section h3 {
+      font-size:16px;
+      color:#2b3640;
+      margin-bottom:8px;
+      font-weight:700;
+    }
+    .helper {
+      color:#6b7280;
+      font-size:13px;
+      line-height:1.5;
+      margin-left:6px;
+    }
+    .helper ul {
+      margin-top:8px;
+      margin-left:18px;
+    }
+    .helper li { margin-bottom:6px; }
+
+    /* Right column card */
+    .right-card {
+      background:#fafafa;
+      border-radius:6px;
+      border:1px solid #eee;
+      padding:20px;
+      min-height:220px;
+    }
+    .meta-field {
+      margin-bottom:12px;
+    }
+    .meta-field label {
+      display:block;
+      font-size:12px;
+      color:#6b7280;
+      margin-bottom:6px;
+      font-weight:600;
+    }
+    .meta-field .value {
+      font-size:14px;
+      color:#1f2937;
+      background:#fff;
+      padding:10px 12px;
+      border-radius:4px;
+      border:1px solid #e6e6e6;
+    }
+
+    .small-muted {
+      font-size:12px;
+      color:#8f9aa4;
+    }
+
+    /* Responsive: collapse columns on small screens */
+    @media (max-width:880px) {
+      .container { grid-template-columns: 1fr; }
+      .right-card { order: 2; }
+      .left-col { order: 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top navigation -->
+  <header class="topbar" role="banner">
+    
+  </header>
+
+  <!-- Main content -->
+  <main class="container" role="main">
+    <h1 class="page-title">Style 1: STAR Method Template</h1>
+    
+    {% if error %}
+      <div class="flash error" style="grid-column: 1 / -1; padding: 12px; border-radius: 6px; margin-bottom: 20px; background: #ffe6e6; border: 1px solid #ffcccc; color: #721c24;">{{ error }}</div>
+    {% endif %}
+
+    <!-- Left column: Story Input Form -->
+    <section class="left-col" aria-labelledby="story-input">
+      <div id="story-input">
+        <form action="/style1" method="post">
+          <h2>Style 1: Situation-Task-Action-Result Template</h2>
+          <p class="small-muted">This template structures your story using the STAR method for maximum impact and clarity.</p>
+          
+          <div class="section">
+            <label for="story">Enter your Project Success Story:</label>
+            <textarea 
+              id="story" 
+              name="story" 
+              placeholder="Paste your success story here (plain text or HTML)...&#10;&#10;This will be formatted using the Situation-Task-Action-Result structure."
+              style="width: 100%; min-height: 300px; padding: 12px; border: 1px solid #e6e6e6; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 1.5;"
+              required></textarea>
+          </div>
+          
+          <button type="submit" style="background: #f07b00; color: white; border: none; padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 12px;">
+            Generate STAR Story
+          </button>
+        </form>
+        
+        <div class="helper" style="margin-top: 24px;">
+          <h4>This template will create:</h4>
+          <ul>
+            <li><strong>Situation:</strong> The context and background</li>
+            <li><strong>Task:</strong> Your goals and responsibilities</li>
+            <li><strong>Action:</strong> What you did to address the situation</li>
+            <li><strong>Result:</strong> The outcomes and impact</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right column: Template preview -->
+    <aside class="right-card">
+      <h4>Template Preview</h4>
+      <div class="meta-field">
+        <label>Story Title</label>
+        <div class="value">Your story will get a title</div>
+      </div>
+      <div class="meta-field">
+        <label>Situation</label>
+        <div class="value">2 bullet points describing the context</div>
+      </div>
+      <div class="meta-field">
+        <label>Task</label>
+        <div class="value">2 bullet points about your goals</div>
+      </div>
+      <div class="meta-field">
+        <label>Action</label>
+        <div class="value">2 bullet points about what you did</div>
+      </div>
+      <div class="meta-field">
+        <label>Result</label>
+        <div class="value">2 bullet points about outcomes</div>
+      </div>
+    </aside>
+
+   
+  </main>
+</body>
+</html>

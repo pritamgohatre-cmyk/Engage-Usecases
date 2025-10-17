@@ -1,0 +1,250 @@
+{
+  "info": {
+    "name": "FastAPI Success Story Refiner",
+    "description": "Complete API test collection for the Success Story Refiner application",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8001/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Homepage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8001/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "Style 1 Page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8001/style1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["style1"]
+        }
+      }
+    },
+    {
+      "name": "Process Story - Main Refine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "story",
+              "value": "I implemented a new database optimization that improved query performance by 60%. The project involved analyzing slow queries, implementing proper indexing, and refactoring complex joins. As a result, our customer dashboard now loads 3 seconds faster and user satisfaction increased significantly. This optimization also reduced server costs by 30% monthly.",
+              "type": "text"
+            },
+            {
+              "key": "template_choice",
+              "value": "style1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8001/refine",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["refine"]
+        }
+      }
+    },
+    {
+      "name": "Process Story - Style 1 Direct",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "story",
+              "value": "Our team migrated legacy systems to cloud infrastructure, reducing operational costs by 40% and improving system reliability. The migration took 6 months and involved training 50+ developers on new technologies. We successfully moved 200+ applications to AWS with zero downtime.",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8001/style1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["style1"]
+        }
+      }
+    },
+    {
+      "name": "Process Story - Style 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "story",
+              "value": "Before: Manual deployment process took 4 hours and was error-prone with 30% failure rate. After: Implemented CI/CD pipeline that deploys in 15 minutes with zero errors and automated testing. Impact: Team productivity increased 300% and deployment confidence is at an all-time high with 99.9% success rate.",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8001/style2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["style2"]
+        }
+      }
+    },
+    {
+      "name": "Process Story - Style 3 with Links",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "story",
+              "value": "Developed internal API documentation system that reduced support tickets by 70% and improved developer onboarding time by 50%. The system includes interactive examples and real-time testing capabilities. Check out the live demo at https://api-docs.company.com and the GitHub repository at https://github.com/company/api-docs for implementation details.",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8001/style3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["style3"]
+        }
+      }
+    },
+    {
+      "name": "Error Test - Empty Story",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "story",
+              "value": "",
+              "type": "text"
+            },
+            {
+              "key": "template_choice",
+              "value": "style1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8001/refine",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["refine"]
+        }
+      }
+    },
+    {
+      "name": "Error Test - Story Too Short",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "story",
+              "value": "Short story",
+              "type": "text"
+            },
+            {
+              "key": "template_choice",
+              "value": "style1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8001/refine",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8001",
+          "path": ["refine"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+version: '3.9'
+
+services:
+  success-story-refiner:
+    # Build configuration
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Image name
+    image: success-story-refiner:latest
+    
+    # Container name
+    container_name: success-story-refiner
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Port mapping (host:container)
+    ports:
+      - "5000:5000"
+    
+    # Environment variables
+    environment:
+      - PORT=5000
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - LLM_TEMPERATURE=${LLM_TEMPERATURE:-0.2}
+      - DEBUG=${DEBUG:-0}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    
+    # Load environment variables from .env file
+    env_file:
+      - .env
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:5000/health', timeout=5.0)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Resource limits (optional but recommended)
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network configuration
+    networks:
+      - app-network
+
+# Define networks
+networks:
+  app-network:
+    driver: bridge
+

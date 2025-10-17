@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Success Story Refiner</title>
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css">
+    <style>
+      .template-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+      .card { border: 1px solid #ddd; padding: 12px; border-radius: 8px; background: #fff; }
+      .radio { display: flex; align-items: center; gap: 8px; }
+      textarea { width: 100%; min-height: 200px; }
+      .flash { padding: 8px 12px; border-radius: 6px; margin: 8px 0; }
+      .flash.error { background: #ffe6e6; border: 1px solid #ffcccc; }
+    </style>
+  </head>
+  <body>
+    <h1>Project Success Story Refiner</h1>
+
+    {% if error %}
+      <div class="flash error">{{ error }}</div>
+    {% endif %}
+
+    <div style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 6px; padding: 16px; margin-bottom: 24px;">
+      <h3 style="margin-top: 0; margin-bottom: 12px; color: #495057;">Quick Access to Templates</h3>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/style1" style="display: inline-block; background: #007bff; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 500;">
+          📋 Style 1: STAR Method
+        </a>
+        <a href="/style2" style="display: inline-block; background: #28a745; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 500;">
+          🔄 Style 2: Before-After
+        </a>
+        <a href="/style3" style="display: inline-block; background: #6f42c1; color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; font-size: 14px; font-weight: 500;">
+          📝 Style 3: Situation + Links
+        </a>
+      </div>
+      <p style="margin-top: 12px; margin-bottom: 0; font-size: 13px; color: #6c757d;">
+        Use the links above for focused template experience, or use the form below to compare and choose templates.
+      </p>
+    </div>
+
+    <form action="/refine" method="post">
+      <h3>1) Choose a template</h3>
+      <div class="template-grid">
+        <label class="card radio">
+          <input type="radio" name="template_choice" value="style1" checked>
+          <div>
+            <strong>Situation–Task–Action–Result</strong>
+            <div>
+              <ul>
+                <li>Story Title</li>
+                <li>Situation</li>
+                <li>Task</li>
+                <li>Action</li>
+                <li>Result</li>
+              </ul>
+              <span style="font-size:12px;color:#888;">Modern layout, clear sections</span>
+            </div>
+          </div>
+        </label>
+        <label class="card radio">
+          <input type="radio" name="template_choice" value="style2">
+          <div>
+            <strong>Before–After–Impact</strong>
+            <div>
+              <ul>
+                <li>Story Title</li>
+                <li>Before</li>
+                <li>After</li>
+                <li>Impact</li>
+              </ul>
+              <span style="font-size:12px;color:#888;">Bold header, accent divider</span>
+            </div>
+          </div>
+        </label>
+        <label class="card radio">
+          <input type="radio" name="template_choice" value="style3">
+          <div>
+            <strong>Situation + Links</strong>
+            <div>
+              <ul>
+                <li>Story Title</li>
+                <li>Situation</li>
+                <li>Links (Optional)</li>
+              </ul>
+              <span style="font-size:12px;color:#888;">Simple, with optional resources</span>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <h3>2) Paste your Project Success Story</h3>
+      <textarea name="story" placeholder="Paste your success story here (plain text or HTML)..."></textarea>
+      <p style="font-size:13px;color:#888;">
+        You may paste your story as plain text or HTML. The system will reformat and refine it using your chosen template.
+      </p>
+
+      <p>
+        <button type="submit">Refine and Render</button>
+      </p>
+    </form>
+  </body>
+  </html>
+
+
+

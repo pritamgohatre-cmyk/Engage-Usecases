@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Give this story a title</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:#fff;
+      margin:0;
+      padding:40px;
+      color:#2f3a46;
+    }
+    h1 {
+      font-size:26px;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .divider {
+      border-bottom:1px solid #e5e7eb;
+      margin:20px 0;
+    }
+    .section {
+      margin-bottom:30px;
+    }
+    .section h3 {
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+    .section ul {
+      margin-left:20px;
+      color:#6b7280;
+      font-size:14px;
+      line-height:1.5;
+    }
+    .section li {
+      margin-bottom:8px;
+    }
+    @media (max-width:600px) {
+      body { padding:20px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Style 2: Before-After-Impact Template</h1>
+  
+  {% if error %}
+    <div class="flash" style="padding: 12px; border-radius: 6px; margin: 16px 0; background: #ffe6e6; border: 1px solid #ffcccc; color: #721c24;">{{ error }}</div>
+  {% endif %}
+  
+  <div class="divider"></div>
+
+  <form action="/style2" method="post" style="margin-bottom: 30px;">
+    <div style="margin-bottom: 20px;">
+      <p style="color: #6b7280; font-size: 14px; margin-bottom: 12px;">
+        This template focuses on transformation and change, perfect for showing the journey from problem to solution.
+      </p>
+      <label for="story" style="display: block; font-weight: 600; margin-bottom: 8px;">Enter your Project Success Story:</label>
+      <textarea 
+        id="story" 
+        name="story" 
+        placeholder="Paste your success story here (plain text or HTML)...&#10;&#10;This will be formatted using the Before-After-Impact structure."
+        style="width: 100%; min-height: 300px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 1.5; resize: vertical;"
+        required></textarea>
+    </div>
+    
+    <button type="submit" style="background: #2f3a46; color: white; border: none; padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer;">
+      Generate Before-After Story
+    </button>
+  </form>
+
+  <h3>This template will create:</h3>
+  
+  <section class="section" aria-labelledby="before">
+    <h3 id="before">Before</h3>
+    <ul>
+      <li>What was the starting point? What wasn't working?</li>
+      <li>Describe the challenge, gap, or need</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="after">
+    <h3 id="after">After</h3>
+    <ul>
+      <li>What changed? What did you or the team do?</li>
+      <li>Share the actions, improvements, or solutions you implemented</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="impact">
+    <h3 id="impact">Impact</h3>
+    <ul>
+      <li>What were the measurable outcomes?</li>
+      <li>Share key results, stats, or feedback</li>
+    </ul>
+  </section>
+</body>
+</html>

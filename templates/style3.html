@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Give this story a title</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:#fff;
+      margin:0;
+      padding:40px;
+      color:#2f3a46;
+    }
+    h1 {
+      font-size:26px;
+      font-weight:700;
+      margin-bottom:30px;
+    }
+    .section {
+      margin-bottom:30px;
+    }
+    .section h3 {
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    .section p {
+      font-size:14px;
+      color:#6b7280;
+      margin-left:4px;
+      line-height:1.5;
+    }
+    .section ul {
+      margin-top:6px;
+      margin-left:22px;
+      color:#6b7280;
+      font-size:14px;
+    }
+    .section li {
+      margin-bottom:6px;
+    }
+    @media (max-width:600px) {
+      body { padding:20px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Style 3: Situation + Links Template</h1>
+  
+  {% if error %}
+    <div class="flash" style="padding: 12px; border-radius: 6px; margin: 16px 0; background: #ffe6e6; border: 1px solid #ffcccc; color: #721c24;">{{ error }}</div>
+  {% endif %}
+
+  <form action="/style3" method="post" style="margin-bottom: 30px; padding: 20px; background: #fafafa; border-radius: 6px; border: 1px solid #eee;">
+    <div style="margin-bottom: 20px;">
+      <p style="color: #6b7280; font-size: 14px; margin-bottom: 12px;">
+        This template provides a simple, focused format perfect for quick updates with optional supporting resources.
+      </p>
+      <label for="story" style="display: block; font-weight: 600; margin-bottom: 8px;">Enter your Project Success Story:</label>
+      <textarea 
+        id="story" 
+        name="story" 
+        placeholder="Paste your success story here (plain text or HTML)...&#10;&#10;This will be formatted as a concise Situation summary with optional Links section."
+        style="width: 100%; min-height: 280px; padding: 12px; border: 1px solid #e6e6e6; border-radius: 4px; font-family: inherit; font-size: 14px; line-height: 1.5; resize: vertical; background: white;"
+        required></textarea>
+    </div>
+    
+    <button type="submit" style="background: #2f3a46; color: white; border: none; padding: 12px 24px; border-radius: 4px; font-size: 14px; font-weight: 600; cursor: pointer;">
+      Generate Situation Summary
+    </button>
+  </form>
+
+  <h3 style="margin-bottom: 16px;">This template will create:</h3>
+
+  <section class="section" aria-labelledby="situation">
+    <h3 id="situation">Situation</h3>
+    <p>A concise summary of what happened and why it mattered (2 focused bullet points).</p>
+  </section>
+
+  <section class="section" aria-labelledby="links">
+    <h3 id="links">Links (Optional)</h3>
+    <ul>
+      <li>Any URLs from your story will be extracted and included as clickable links</li>
+      <li>Perfect for sharing docs, dashboards, articles, or prototypes</li>
+    </ul>
+  </section>
+</body>
+</html>

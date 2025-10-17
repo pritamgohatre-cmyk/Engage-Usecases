@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Refined Story Result</title>
+    <link rel="stylesheet" href="https://unpkg.com/sakura.css/css/sakura.css">
+    <style>
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      iframe { width: 100%; height: 60vh; border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+      pre { white-space: pre-wrap; word-wrap: break-word; background: #111; color: #eee; padding: 12px; border-radius: 8px; }
+      .muted { color: #666; }
+      .controls { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+      .code-actions { display: flex; gap: 8px; }
+      button { padding: 6px 10px; border-radius: 6px; border: 1px solid #444; background: #222; color: #fff; cursor: pointer; }
+      button:hover { background: #444; }
+
+      /* 🔹 Styles for Link Sections */
+      /* Default link styles */
+      .links-section ul { list-style: none; padding-left: 0; }
+      .links-section a { text-decoration: none; }
+
+      /* Style1 & Style2 → Footer Links */
+      body.style1 .links-section,
+      body.style2 .links-section {
+        margin-top: 2rem;
+        padding: 1rem;
+        border-top: 1px solid #ccc;
+        font-size: 0.9em;
+        color: #555;
+      }
+      body.style1 .links-section h2,
+      body.style2 .links-section h2 {
+        font-size: 1em;
+        margin-bottom: 0.5em;
+      }
+      body.style1 .links-section a,
+      body.style2 .links-section a {
+        color: #0066cc;
+      }
+
+      /* Style3 → Card-like Related Links */
+      body.style3 .links-section {
+        margin: 1.5rem 0;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        background: #f9f9f9;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+      body.style3 .links-section h2 {
+        margin-top: 0;
+        font-size: 1.2em;
+        color: #333;
+      }
+      body.style3 .links-section a {
+        color: #0077aa;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <!-- Apply template as body class -->
+  <body class="{{ template_name|lower|replace(' ', '') }}">
+    <h1>Refined Story</h1>
+    <p class="muted">Template: {{ template_name }}</p>
+
+    <div class="grid">
+      <!-- Live Preview -->
+      <section>
+        <h3>Live preview</h3>
+        <iframe id="preview"></iframe>
+      </section>
+
+      <!-- Raw HTML Source -->
+      <section>
+        <div class="controls">
+          <h3 style="margin: 0;">HTML source</h3>
+          <div class="code-actions">
+            <button type="button" id="copyBtn">Copy</button>
+            <button type="button" id="downloadBtn">Download HTML</button>
+          </div>
+        </div>
+        <pre id="code"></pre>
+      </section>
+    </div>
+
+    <p><a href="/">← Refine another</a></p>
+
+    <script>
+      const source = {{ html_source|tojson }};
+      const iframe = document.getElementById('preview');
+      const codeEl = document.getElementById('code');
+      const copyBtn = document.getElementById('copyBtn');
+      const downloadBtn = document.getElementById('downloadBtn');
+
+      // Load preview in iframe
+      iframe.addEventListener('load', () => {
+        iframe.contentDocument.open();
+        iframe.contentDocument.write(source);
+        iframe.contentDocument.close();
+      });
+      iframe.src = "about:blank"; // trigger load event
+
+      // Show raw HTML
+      codeEl.textContent = source;
+
+      // Copy to clipboard
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(source);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy', 1200);
+        } catch(e) {
+          console.error("Copy failed", e);
+        }
+      });
+
+      // Download as HTML file
+      downloadBtn.addEventListener('click', () => {
+        const blob = new Blob([source], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'refined_story.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    </script>
+  </body>
+</html>
